@@ -87,25 +87,57 @@ return {
         dap.configurations[filetype] = js_configurations
       end
 
+      local function prompt_executable(default_dir)
+        local program = vim.fn.input({
+          prompt = 'Executable: ',
+          default = vim.fn.getcwd() .. default_dir,
+          completion = 'file',
+        })
+        if program == '' then
+          return dap.ABORT
+        end
+        return program
+      end
+
       dap.configurations.rust = {
         {
           type = 'codelldb',
           request = 'launch',
           name = 'Launch Rust executable',
           program = function()
-            local program = vim.fn.input({
-              prompt = 'Executable: ',
-              default = vim.fn.getcwd() .. '/target/debug/',
-              completion = 'file',
-            })
-            if program == '' then
-              return dap.ABORT
-            end
-            return program
+            return prompt_executable('/target/debug/')
           end,
           cwd = '${workspaceFolder}',
           stopOnEntry = false,
           sourceLanguages = { 'rust' },
+        },
+      }
+
+      local c_configurations = {
+        {
+          type = 'codelldb',
+          request = 'launch',
+          name = 'Launch C/C++ executable',
+          program = function()
+            return prompt_executable('/')
+          end,
+          cwd = '${workspaceFolder}',
+          stopOnEntry = false,
+        },
+      }
+      dap.configurations.c = c_configurations
+      dap.configurations.cpp = c_configurations
+
+      dap.configurations.zig = {
+        {
+          type = 'codelldb',
+          request = 'launch',
+          name = 'Launch Zig executable',
+          program = function()
+            return prompt_executable('/zig-out/bin/')
+          end,
+          cwd = '${workspaceFolder}',
+          stopOnEntry = false,
         },
       }
     end,

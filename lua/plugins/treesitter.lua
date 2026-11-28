@@ -1,6 +1,9 @@
 local ensure_installed = {
   'bash',
   'c',
+  'cpp',
+  'cmake',
+  'zig',
   'diff',
   'html',
   'lua',

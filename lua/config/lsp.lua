@@ -8,6 +8,16 @@ vim.lsp.config('vtsls', {
 vim.lsp.config('harper_ls', {
   filetypes = { 'markdown' },
 })
+vim.lsp.config('clangd', {
+  cmd = {
+    'clangd',
+    '--background-index',
+    '--clang-tidy',
+    '--header-insertion=iwyu',
+    '--completion-style=detailed',
+    '--fallback-style=llvm',
+  },
+})
 
 vim.lsp.enable('gopls')
 vim.lsp.enable('golangci_lint_ls')
@@ -17,6 +27,8 @@ vim.lsp.enable('docker_language_server')
 vim.lsp.enable('bashls')
 vim.lsp.enable('terraformls')
 vim.lsp.enable('rust_analyzer')
+vim.lsp.enable('clangd')
+vim.lsp.enable('zls')
 vim.lsp.enable('ty')
 vim.lsp.enable('harper_ls') -- Grammar checker for Markdown
 vim.lsp.enable('yamlls')
